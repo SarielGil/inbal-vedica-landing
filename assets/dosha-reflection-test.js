@@ -56,6 +56,12 @@
             resultText.textContent = `התשובות התחלקו בין ${names.join(' ו־')}. דפוסים מעורבים שכיחים, ותוצאה כזאת מזכירה למה לא נכון לצמצם אדם לדושה אחת או להסיק ממנה אבחנה.`;
         }
 
+        const whatsappLink = document.getElementById('dosha-quiz-whatsapp');
+        if (whatsappLink) {
+            const message = `היי ענבל, השלמתי את שאלון מאפייני הדושות באתר. התוצאה: ${resultTitle.textContent}. אשמח לבדוק התאמה לפגישת אבחון איורוודית אישית.`;
+            whatsappLink.href = `https://wa.me/972545774407?text=${encodeURIComponent(message)}`;
+        }
+
         result.classList.remove('hidden');
         result.focus();
 
