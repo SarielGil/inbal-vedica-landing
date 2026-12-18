@@ -559,3 +559,12 @@ main [id], main[id] { scroll-margin-top: 6rem; }
     .home-routes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .home-page .reviews-track, .more-reviews__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+
+/* Sticky mobile WhatsApp CTA (2026-12-18) */
+.wa-float{display:none}
+@media (max-width:49.99rem){
+  .wa-float{display:flex;align-items:center;justify-content:center;gap:.5rem;position:fixed;inset-inline:1rem;bottom:calc(.75rem + env(safe-area-inset-bottom));z-index:999;background:#1faa55;color:#fff;font-weight:700;font-size:1rem;padding:.85rem 1rem;border-radius:999px;box-shadow:0 .5rem 1.5rem rgba(0,0,0,.25);text-decoration:none}
+  .wa-float:active{transform:scale(.98)}
+  body{padding-bottom:4.5rem}
+}
