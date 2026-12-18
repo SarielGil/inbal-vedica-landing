@@ -154,8 +154,10 @@
             <section class="my-10 rounded-2xl border border-emerald-200 bg-white p-6 shadow-sm" aria-labelledby="dosha-reflection-title" data-analytics-view-event="dosha_quiz_view" data-cta-location="dosha-reflection-test">
                 <h2 id="dosha-reflection-title" class="!mt-0">שאלון קצר: אילו מאפייני דושה בולטים עכשיו?</h2>
                 <p>ענו לפי <strong>השבועיים עד ארבעת השבועות האחרונים</strong>, ולא לפי איך שהייתם רוב חייכם. התוצאה משקפת את הדפוס הנוכחי בלבד; קביעת המבנה האישי דורשת תמונה רחבה יותר.</p>
-                <p class="text-sm text-slate-600">שש התשובות מעובדות בדפדפן בלבד ואינן נשלחות או נשמרות.</p>
+                <p class="text-sm text-slate-600">12 התשובות מעובדות בדפדפן בלבד ואינן נשלחות או נשמרות.</p>
                 <form id="dosha-reflection-test" class="space-y-6" novalidate>
+                    <div aria-hidden="true" style="height:.5rem;background:#e2e8f0;border-radius:999px;overflow:hidden"><div id="dosha-quiz-progress" style="height:100%;width:0;background:#047857;transition:width .3s"></div></div>
+                    <p id="dosha-quiz-progress-text" class="text-sm text-slate-600">0 מתוך 12 שאלות נענו</p>
                     <fieldset>
                         <legend class="dosha-test-question font-bold mb-3">1. איך התיאבון הרגיש לאחרונה?</legend>
                         <div class="grid gap-2">
@@ -204,20 +206,71 @@
                             <label class="dosha-test-option cursor-pointer rounded-xl border border-slate-200 p-3"><input class="ml-2" type="radio" name="stress" value="kapha"> הסתגרות, היצמדות להרגל או קושי לזוז</label>
                         </div>
                     </fieldset>
+
+                    <fieldset>
+                        <legend class="dosha-test-question font-bold mb-3">7. איך נראתה השגרה היומית?</legend>
+                        <div class="grid gap-2">
+                            <label class="dosha-test-option cursor-pointer rounded-xl border border-slate-200 p-3"><input class="ml-2" type="radio" name="routine" value="vata"> משתנה, קשה לשמור על שעות קבועות</label>
+                            <label class="dosha-test-option cursor-pointer rounded-xl border border-slate-200 p-3"><input class="ml-2" type="radio" name="routine" value="pitta"> עמוסה ומתוכננת, עם מעט הפסקות</label>
+                            <label class="dosha-test-option cursor-pointer rounded-xl border border-slate-200 p-3"><input class="ml-2" type="radio" name="routine" value="kapha"> קבועה, עם נטייה לדחות שינוי</label>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend class="dosha-test-question font-bold mb-3">8. איזה מזג אוויר הכי השפיע?</legend>
+                        <div class="grid gap-2">
+                            <label class="dosha-test-option cursor-pointer rounded-xl border border-slate-200 p-3"><input class="ml-2" type="radio" name="weather" value="vata"> קור ורוח החמירו את התחושה</label>
+                            <label class="dosha-test-option cursor-pointer rounded-xl border border-slate-200 p-3"><input class="ml-2" type="radio" name="weather" value="pitta"> חום ולחות החמירו את התחושה</label>
+                            <label class="dosha-test-option cursor-pointer rounded-xl border border-slate-200 p-3"><input class="ml-2" type="radio" name="weather" value="kapha"> קור ולחות החמירו את התחושה</label>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend class="dosha-test-question font-bold mb-3">9. לאיזה אוכל נמשכתם יותר?</legend>
+                        <div class="grid gap-2">
+                            <label class="dosha-test-option cursor-pointer rounded-xl border border-slate-200 p-3"><input class="ml-2" type="radio" name="food" value="vata"> חם, רך ומבושל</label>
+                            <label class="dosha-test-option cursor-pointer rounded-xl border border-slate-200 p-3"><input class="ml-2" type="radio" name="food" value="pitta"> קריר, רענן ומתון בתיבול</label>
+                            <label class="dosha-test-option cursor-pointer rounded-xl border border-slate-200 p-3"><input class="ml-2" type="radio" name="food" value="kapha"> קל, חריף או מחמם שמניע</label>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend class="dosha-test-question font-bold mb-3">10. איך היה מצב הרוח?</legend>
+                        <div class="grid gap-2">
+                            <label class="dosha-test-option cursor-pointer rounded-xl border border-slate-200 p-3"><input class="ml-2" type="radio" name="mood" value="vata"> משתנה במהירות</label>
+                            <label class="dosha-test-option cursor-pointer rounded-xl border border-slate-200 p-3"><input class="ml-2" type="radio" name="mood" value="pitta"> חד, תחרותי או ביקורתי</label>
+                            <label class="dosha-test-option cursor-pointer rounded-xl border border-slate-200 p-3"><input class="ml-2" type="radio" name="mood" value="kapha"> רגוע, אך עם נטייה לעצב או היצמדות</label>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend class="dosha-test-question font-bold mb-3">11. איך היה הריכוז?</legend>
+                        <div class="grid gap-2">
+                            <label class="dosha-test-option cursor-pointer rounded-xl border border-slate-200 p-3"><input class="ml-2" type="radio" name="focus" value="vata"> קופץ בין דברים, שוכח/ת בקלות</label>
+                            <label class="dosha-test-option cursor-pointer rounded-xl border border-slate-200 p-3"><input class="ml-2" type="radio" name="focus" value="pitta"> ממוקד וחד, לפעמים נוקשה</label>
+                            <label class="dosha-test-option cursor-pointer rounded-xl border border-slate-200 p-3"><input class="ml-2" type="radio" name="focus" value="kapha"> יציב, אך איטי להיכנס לעניינים</label>
+                        </div>
+                    </fieldset>
+                    <fieldset>
+                        <legend class="dosha-test-question font-bold mb-3">12. איך הייתה התנועה והפעילות?</legend>
+                        <div class="grid gap-2">
+                            <label class="dosha-test-option cursor-pointer rounded-xl border border-slate-200 p-3"><input class="ml-2" type="radio" name="movement" value="vata"> הרבה תנועה, קשה לשבת בשקט</label>
+                            <label class="dosha-test-option cursor-pointer rounded-xl border border-slate-200 p-3"><input class="ml-2" type="radio" name="movement" value="pitta"> פעילות אינטנסיבית או תחרותית</label>
+                            <label class="dosha-test-option cursor-pointer rounded-xl border border-slate-200 p-3"><input class="ml-2" type="radio" name="movement" value="kapha"> מעט תנועה, קשה להתחיל</label>
+                        </div>
+                    </fieldset>
                     <div class="flex flex-col gap-3 sm:flex-row">
                         <button type="submit" class="rounded-full bg-emerald-700 px-6 py-3 font-bold text-white transition hover:bg-emerald-800">הצגת מאפייני הדושה הבולטים</button>
                         <button type="reset" class="rounded-full border border-emerald-700 px-6 py-3 font-bold text-emerald-800 transition hover:bg-emerald-50">איפוס</button>
                     </div>
-                    <p id="dosha-reflection-error" class="dosha-test-error hidden rounded-xl p-3" role="alert">כדי לראות אילו מאפייני דושה בולטים, יש לענות על כל שש השאלות.</p>
+                    <p id="dosha-reflection-error" class="dosha-test-error hidden rounded-xl p-3" role="alert">כדי לראות אילו מאפייני דושה בולטים, יש לענות על כל 12 השאלות.</p>
                     <div id="dosha-reflection-result" class="hidden rounded-2xl border border-emerald-200 bg-emerald-50 p-6" role="status" aria-live="polite" tabindex="-1">
                         <h3 id="dosha-reflection-result-title" class="dosha-result-title text-xl font-bold mb-2"></h3>
                         <p id="dosha-reflection-result-text" class="mb-3"></p>
+                        <div id="dosha-reflection-breakdown" class="mb-3"></div>
+                        <ul id="dosha-reflection-tips" class="mb-3" style="padding-inline-start:1.25rem;list-style:disc"></ul>
                         <p class="text-sm">התוצאה היא נקודת פתיחה להתבוננות. בפגישה אישית מחברים אותה לנטייה לאורך החיים, לרקע הבריאותי ולשגרה.</p>
                         <div class="mt-4 border-t border-emerald-200 pt-4">
                             <h4 class="text-lg font-bold text-emerald-900 mb-2">רוצים להפוך את התוצאה לתמונה אישית?</h4>
                             <p class="text-sm mb-4">בפגישת 1:1 אפשר לחבר בין הדפוס הנוכחי, הנטייה לאורך החיים, הרקע הבריאותי והשגרה — בלי להסיק המלצות מתוצאת השאלון לבדה.</p>
                             <div class="flex flex-col gap-3 sm:flex-row">
-                                <a href="https://wa.me/972545774407?text=היי%20ענבל,%20השלמתי%20את%20שאלון%20מאפייני%20הדושות%20באתר%20ואשמח%20לבדוק%20התאמה%20לפגישת%20אבחון%20איורוודית%20אישית." target="_blank" rel="noopener noreferrer" data-analytics-event="dosha_quiz_followup_click" data-lead-service="consultation" data-cta-location="dosha-quiz-result-follow-up" class="inline-flex items-center justify-center rounded-full bg-emerald-700 px-5 py-3 font-bold text-white transition hover:bg-emerald-800">בדיקת התאמה לפגישת 1:1</a>
+                                <a href="https://wa.me/972545774407?text=היי%20ענבל,%20השלמתי%20את%20שאלון%20מאפייני%20הדושות%20באתר%20ואשמח%20לבדוק%20התאמה%20לפגישת%20אבחון%20איורוודית%20אישית." target="_blank" rel="noopener noreferrer" id="dosha-quiz-whatsapp" data-analytics-event="dosha_quiz_followup_click" data-lead-service="consultation" data-cta-location="dosha-quiz-result-follow-up" class="inline-flex items-center justify-center rounded-full bg-emerald-700 px-5 py-3 font-bold text-white transition hover:bg-emerald-800">בדיקת התאמה לפגישת 1:1</a>
                                 <a href="clinic.html#two-meeting-plan" data-analytics-event="dosha_quiz_process_click" data-cta-location="dosha-quiz-result-follow-up" class="inline-flex items-center justify-center rounded-full border border-emerald-700 px-5 py-3 font-bold text-emerald-800 transition hover:bg-emerald-100">איך נראה התהליך?</a>
                             </div>
                         </div>
